@@ -6,6 +6,8 @@ cover setup, tests and any project-specific requirements.
 - [Contributing](CONTRIBUTING.md) explains how to prepare a change.
 - [Development policy](docs/development-policy.md) explains when maintainers
   use a pull request, how they assess risk and when to request review.
+- [Dependency policy](docs/dependency-policy.md) covers security fixes and the
+  monthly Renovate pilot.
 - [Pull request template](PULL_REQUEST_TEMPLATE.md) asks what changed and how
   you checked it.
 

@@ -67,3 +67,6 @@ Create the `coderabbit-review` label. Use the central configuration by default.
 When customizing CodeRabbit, retain the organization defaults with
 `inheritance: true` unless the project documents an exception.
 Document project-specific delivery or testing requirements in the project.
+
+For dependency automation, follow the [dependency policy](dependency-policy.md)
+within its pilot scope.
