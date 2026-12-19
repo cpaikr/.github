@@ -69,4 +69,4 @@ When customizing CodeRabbit, retain the organization defaults with
 Document project-specific delivery or testing requirements in the project.
 
 For dependency automation, follow the [dependency policy](dependency-policy.md)
-within its pilot scope.
+for active and dormant projects.

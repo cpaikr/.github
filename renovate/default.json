@@ -1,14 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "enabledManagers": ["cargo", "npm", "github-actions"],
+  "enabledManagers": ["cargo", "npm", "github-actions", "gomod", "pep621", "pip_requirements", "poetry", "nuget"],
   "timezone": "Asia/Seoul",
   "schedule": ["* * 1 * *"],
   "minimumReleaseAge": "7 days",
   "internalChecksFilter": "strict",
-  "prConcurrentLimit": 2,
+  "prConcurrentLimit": 1,
   "automerge": false,
-  "dependencyDashboard": { "enabled": true },
-  "vulnerabilityAlerts": { "enabled": false },
+  "dependencyDashboard": {
+    "enabled": true
+  },
+  "vulnerabilityAlerts": {
+    "enabled": false
+  },
   "osvVulnerabilityAlerts": false,
   "packageRules": [
     {
@@ -35,6 +39,23 @@
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "GitHub Actions"
+    },
+    {
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Go modules"
+    },
+    {
+      "matchManagers": ["pep621", "pip_requirements", "poetry"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Python dependencies"
+    },
+    {
+      "matchManagers": ["nuget"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": ".NET dependencies"
     }
-  ]
+  ],
+  "branchConcurrentLimit": 1,
+  "ignorePaths": ["**/node_modules/**", "**/bower_components/**", "**/vendor/**", "**/.agents/**", "**/.claude/**", "**/.sjskills/**", "**/fixtures/**"]
 }
