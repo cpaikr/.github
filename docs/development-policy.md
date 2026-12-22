@@ -43,7 +43,8 @@ When verification is difficult, get an independent review.
 
 - Tag a commit that is already on `main`. Only the maintainer pushes release
   tags or starts a release.
-- Run the full test suite on every supported platform against the exact commit
+- Run the full test suite on every
+  [supported platform](#choose-platforms-and-runners) against the exact commit
   being released, and publish only if it passes. Run it in the release workflow
   or have that workflow confirm a successful full run for the same commit.
   A build or version check alone is not enough.
@@ -78,9 +79,9 @@ different integration branch. Apply these rules where GitHub supports them.
   default required approval count to zero and require resolved conversations.
 - Block force pushes and branch deletion. Keep other protections in effect
   for administrators and preserve project-specific required checks.
-- Keep CI on pull requests and `main` pushes to one fast job on the platform
-  that matters most. Prefer Linux unless the project depends on Windows or
-  macOS. Add platforms to a pull request only when the change affects them.
+- Keep CI on pull requests and `main` pushes to one fast job, on Windows where
+  Windows behavior is critical and on Linux otherwise. Add the other platform
+  only when the change affects it.
 - Cancel superseded runs on the same branch, but never a release run. Skip
   documentation-only changes, except where a required check would then stay
   pending or the documentation is itself tested.
@@ -96,3 +97,27 @@ Document project-specific delivery or testing requirements in the project.
 
 For dependency automation, follow the [dependency policy](dependency-policy.md)
 for active and dormant projects.
+
+## Choose platforms and runners
+
+Support and test Linux and Windows by default. Windows matters most because
+most users work there. Leave macOS out unless the project documents a specific
+need, such as macOS users of a released binary or behavior that only macOS can
+exercise. Passing on Linux is usually enough evidence for macOS. Where code has
+macOS-specific branches, compile-check that target from Linux when practical.
+
+Remove existing macOS jobs that have no such need. For each check that ran only
+there, move it to Linux or Windows, document it as a local check on a Mac, or
+record why it is no longer needed.
+
+| Repository | Linux | Windows |
+| --- | --- | --- |
+| Private | `blacksmith-2vcpu-ubuntu-2404` | `blacksmith-2vcpu-windows-2025` |
+| Public | GitHub-hosted | GitHub-hosted |
+
+GitHub-hosted standard runners are free for public repositories, while
+Blacksmith bills beyond its monthly allowance. The table lists the default
+sizes. A project may use a larger runner when a slow job justifies the cost.
+Blacksmith's Windows runner is in public beta, so use GitHub-hosted Windows
+where it misbehaves or a test needs that environment, and note the reason in
+the workflow.
