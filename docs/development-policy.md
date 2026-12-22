@@ -6,14 +6,19 @@ request for a pull request. GitHub permissions and required checks always apply.
 
 ## Choose a delivery path
 
-Contributors submit pull requests. A maintainer with direct-push permission
-may use the first two paths below in a solo-maintained project.
+Develop on `main` and keep it releasable. A version tag marks production, so
+work on `main` is unreleased until it is tagged. Use short-lived branches for
+pull requests or unfinished work, and do not keep a permanent `dev` branch.
+
+Contributors submit pull requests. In a solo-maintained project, a maintainer
+with direct-push permission uses the direct-push paths below by default.
 
 | Change | Delivery | Review |
 | --- | --- | --- |
 | Typo, formatting or another change with no behavior impact | Direct push when permitted | Inspect the diff and check the result |
 | Isolated, tested fix or small feature that is easy to reverse | Direct push when permitted | One focused local review |
-| Substantial feature, cross-cutting refactor, collaboration or checks that require a PR | Pull request | Local review and independent review where useful |
+| Substantial feature or cross-cutting refactor that is tested and easy to reverse | Direct push when permitted, in reviewable commits | Local review and independent review where useful |
+| Collaboration, or checks that must pass before landing | Pull request | Local review and independent review where useful |
 | High risk or difficult recovery | Pull request | Focused independent review and one CodeRabbit review |
 
 Judge risk by what could go wrong and how quickly you could detect and undo
@@ -31,8 +36,22 @@ When verification is difficult, get an independent review.
 - For pull requests, explain the outcome and validation. Resolve actionable
   feedback, check the final diff and confirm required checks and approvals
   on the intended head. Preserve individual commits when the project allows.
-- Check the result of any push-triggered CI. Investigate failures promptly
-  and correct or revert the affected change.
+- Continue working while push-triggered CI runs, then check its result.
+  Correct or revert a failing change before pushing unrelated work or tagging.
+
+## Release from a tag
+
+- Tag a commit that is already on `main`. Only the maintainer pushes release
+  tags or starts a release.
+- Run the full test suite on every supported platform against the exact commit
+  being released, and publish only if it passes. Run it in the release workflow
+  or have that workflow confirm a successful full run for the same commit.
+  A build or version check alone is not enough.
+- Never move or reuse a published tag. Fix a bad release with a new version.
+- If a project deploys automatically from `main`, a push is a production
+  release. Deploy from a tag or a manual run instead. Where the host cannot
+  do that, document a separate production branch in the project and move it
+  only by fast-forward.
 
 ## Request reviews selectively
 
@@ -59,9 +78,16 @@ different integration branch. Apply these rules where GitHub supports them.
   default required approval count to zero and require resolved conversations.
 - Block force pushes and branch deletion. Keep other protections in effect
   for administrators and preserve project-specific required checks.
-- Run CI on pull requests and default-branch pushes where practical. Projects
-  with checks already required on the candidate commit can validate before
-  landing. Choose required checks per project.
+- Keep CI on pull requests and `main` pushes to one fast job on the platform
+  that matters most. Prefer Linux unless the project depends on Windows or
+  macOS. Add platforms to a pull request only when the change affects them.
+- Cancel superseded runs on the same branch, but never a release run. Skip
+  documentation-only changes, except where a required check would then stay
+  pending or the documentation is itself tested.
+- Leave the full platform matrix to releases and manual runs. Until a project's
+  release enforces the full suite, keep its existing CI coverage.
+- Choose required checks per project. Projects with checks already required on
+  the candidate commit can validate before landing.
 
 Create the `coderabbit-review` label. Use the central configuration by default.
 When customizing CodeRabbit, retain the organization defaults with
