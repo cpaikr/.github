@@ -101,23 +101,30 @@ for active and dormant projects.
 ## Choose platforms and runners
 
 Support and test Linux and Windows by default. Windows matters most because
-most users work there. Leave macOS out unless the project documents a specific
-need, such as macOS users of a released binary or behavior that only macOS can
-exercise. Passing on Linux is usually enough evidence for macOS. Where code has
-macOS-specific branches, compile-check that target from Linux when practical.
+most users work there. Do not run CI on macOS. Passing on Linux is usually
+enough evidence for it. Where code has macOS-specific branches, compile-check
+that target from Linux when practical.
 
-Remove existing macOS jobs that have no such need. For each check that ran only
-there, move it to Linux or Windows, document it as a local check on a Mac, or
-record why it is no longer needed.
+Remove existing macOS jobs. For each check that ran only there, move it to
+Linux or Windows, document it as a local check on a Mac, or record why it is no
+longer needed. A release may still build its macOS binary on a macOS runner.
 
-| Repository | Linux | Windows |
-| --- | --- | --- |
-| Private | `blacksmith-2vcpu-ubuntu-2404` | `blacksmith-2vcpu-windows-2025` |
-| Public | GitHub-hosted | GitHub-hosted |
+Public and private repositories use the same Blacksmith runners:
 
-GitHub-hosted standard runners are free for public repositories, while
-Blacksmith bills beyond its monthly allowance. The table lists the default
-sizes. A project may use a larger runner when a slow job justifies the cost.
-Blacksmith's Windows runner is in public beta, so use GitHub-hosted Windows
-where it misbehaves or a test needs that environment, and note the reason in
-the workflow.
+| Linux | Windows |
+| --- | --- |
+| `blacksmith-2vcpu-ubuntu-2404` | `blacksmith-2vcpu-windows-2025` |
+
+These are the default sizes. Blacksmith bills beyond its monthly allowance, so
+use a larger runner only when a slow job justifies the cost.
+
+Keep a job on a GitHub-hosted runner only when one of these applies, and note
+the reason in the workflow:
+
+- It publishes to npm with trusted publishing, which npm accepts only from
+  GitHub-hosted runners.
+- It runs in a container. Blacksmith exposed runner credentials while starting
+  one in [kasb](https://github.com/cpaikr/kasb/blob/main/docs/release.md).
+- It builds a release on Ubuntu 22.04 to support an older glibc. Blacksmith has
+  deprecated that image.
+- It fails only because of Blacksmith's Windows runner, which is in public beta.
