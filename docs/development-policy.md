@@ -47,7 +47,9 @@ When verification is difficult, get an independent review.
   [supported platform](#choose-platforms-and-runners) against the exact commit
   being released, and publish only if it passes. Run it in the release workflow
   or have that workflow confirm a successful full run for the same commit.
-  A build or version check alone is not enough.
+  A build or version check alone is insufficient. The
+  [reusable workflow example](release-checks.md) shows a release that
+  waits for both platforms on the tagged commit.
 - Never move or reuse a published tag. Fix a bad release with a new version.
 - If a project deploys automatically from `main`, a push is a production
   release. Deploy from a tag or a manual run instead. Where the host cannot
